@@ -1,0 +1,60 @@
+# Author: PB and Claude
+# Date: 2025-11-22
+# License: (c) HRDAG, 2025, GPL-2 or newer
+#
+# ---
+# ntt-es/pyproject.toml
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntt-es"
+version = "0.1.0"
+description = "NTT Elasticsearch email ingestion pipeline"
+authors = [
+    {name = "PB and Claude", email = "pball@hrdag.org"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    # Email parsing
+    "email-validator>=2.0.0",
+    "chardet>=5.0.0",
+
+    # Elasticsearch
+    "elasticsearch>=8.0.0",
+
+    # Database
+    "psycopg[binary]>=3.0.0",
+
+    # Utilities
+    "python-dateutil>=2.8.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+ntt-es-ingest = "ntt_es.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
